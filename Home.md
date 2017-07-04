@@ -1,4 +1,4 @@
-# Welcome to the Voting App wiki!
+# Welcome to the Voting App wiki
 
 **Requirements**  
 
@@ -23,7 +23,7 @@ There are two connection strings you need to setup in order to use the Voting Ap
 Start Debugging the App! You have finshed the configuration and setup!
 
 
-# Using the App!
+# Using the App
 
 **Registering A New User**  
 
@@ -37,4 +37,13 @@ _In order to use the App besides the Home page and Voting Information page, you 
 
 **Registering A New Admin User**  
 1. Repeat Steps for Registering A New User
-2. Once Registered
+2. Once Registered, go into your database and find AspNetRoles, you should see one row in there if you used the backup provided if not execute `INSERT INTO AspNetRoles(Id,Name)VALUES(NEWID(),'CanSeeElectionResults') `
+3. Find your AspNetUserId in the AspNetUserTable by searching for your email then Add a row in AspNetUserRoles with your UserId and the RoleId that you created/found in step 2
+
+**Rules for Voting and Ballot Information**  
+_You must be a registered voter to able to use this functionality_ 
+* For the ranking the candidates section, you must use integers page will not allow for text
+* You can Write in a rankable candidate
+* Vote in one oval sections only allow one of the check boxes to be selected, you cant double vote!
+* Vote for two section allows for a write in but only allows two choices including the write in
+
